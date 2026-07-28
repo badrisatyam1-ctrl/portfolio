@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PERSONAL, FOCUS_AREAS, SOCIAL_LINKS } from "@/lib/constants";
+import { PERSONAL, FOCUS_AREAS, SOCIAL_LINKS, PROJECTS } from "@/lib/constants";
 import PageTransition from "@/components/layout/PageTransition";
 import { Cpu, MemoryStick, Activity, Network } from "lucide-react";
 import Link from "next/link";
@@ -113,7 +113,7 @@ export default function DashboardOverview() {
                 <div className="mt-3">
                   <div className="flex items-center gap-2 font-mono text-[10px] text-faint">
                     <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-                    3 Active Cases
+                    {PROJECTS.length} Active Cases
                   </div>
                 </div>
                 {/* Glow effect on hover */}

@@ -196,6 +196,41 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
+  {
+    id: "confirmtkt-clone",
+    index: "04",
+    title: "ConfirmTkt Clone (TravelBooking)",
+    subtitle: "Production-ready Travel Booking Platform",
+    description:
+      "A production-ready travel booking platform built with React, Node.js, and PostgreSQL — inspired by RedBus/ConfirmTkt.",
+    technologies: [
+      "React 18",
+      "Node.js",
+      "PostgreSQL",
+      "TypeScript",
+      "Tailwind CSS",
+      "Prisma",
+      "Redis",
+    ],
+    githubUrl: "https://github.com/badrisatyam1-ctrl/confirmtkt-clone",
+    sections: [
+      {
+        title: "Frontend Architecture",
+        content:
+          "Built a scalable SPA using React 18, TypeScript, and Vite. State management handled via Zustand with UI components from Shadcn and styling through Tailwind CSS. Features interactive maps via Mapbox GL JS and secure payment UI with Stripe.js.",
+      },
+      {
+        title: "Backend Infrastructure",
+        content:
+          "Developed a robust REST API using Node.js 20 and Express. Leveraged Prisma ORM for database operations with PostgreSQL 16. Integrated Redis for caching and BullMQ for background job processing.",
+      },
+      {
+        title: "System Features",
+        content:
+          "Implemented JWT authentication and Google OAuth. Built endpoints for user management, bus route searching, trip bookings, and payment processing via Stripe. Included Firebase for push notifications and Nodemailer/Twilio for alerts.",
+      },
+    ],
+  },
 ];
 
 // =============================================
@@ -312,6 +347,15 @@ export const GITHUB_DATA: GitHubData = {
       url: "https://github.com/badrisatyam1-ctrl/badrisatyam1-ctrl",
       language: "Markdown",
       languageColor: "#083fa1",
+      stars: 0,
+      forks: 0,
+    },
+    {
+      name: "confirmtkt-clone",
+      description: "A production-ready travel booking platform built with React, Node.js, and PostgreSQL",
+      url: "https://github.com/badrisatyam1-ctrl/confirmtkt-clone",
+      language: "TypeScript",
+      languageColor: "#3178c6",
       stars: 0,
       forks: 0,
     },
