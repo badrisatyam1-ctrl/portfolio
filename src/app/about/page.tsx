@@ -38,6 +38,7 @@ export default function AboutTelemetry() {
               mediumSolved: lcData.mediumSolved || LEETCODE_DATA.mediumSolved,
               hardSolved: lcData.hardSolved || LEETCODE_DATA.hardSolved,
               ranking: lcData.ranking || LEETCODE_DATA.ranking,
+              streak: lcData.streak !== undefined ? lcData.streak : LEETCODE_DATA.streak,
             });
           }
         }
