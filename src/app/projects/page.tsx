@@ -5,110 +5,124 @@ import { motion, AnimatePresence } from "framer-motion";
 import { PROJECTS } from "@/lib/constants";
 import PageTransition from "@/components/layout/PageTransition";
 import Badge from "@/components/ui/Badge";
-import { ExternalLink, Database } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ExternalLink } from "lucide-react";
 
-export default function ProjectsDashboard() {
-  const [activeId, setActiveId] = useState(PROJECTS[0].id);
-  const activeProject = PROJECTS.find((p) => p.id === activeId) || PROJECTS[0];
+export default function ProjectsPage() {
+  const [activeId, setActiveId] = useState<string>(PROJECTS[0]?.id ?? "");
+  const activeProject = PROJECTS.find((p) => p.id === activeId) ?? PROJECTS[0];
 
   return (
     <PageTransition>
-      <div className="flex h-full min-h-0 flex-col md:flex-row">
-        {/* Left List Pane */}
-        <div className="custom-scrollbar w-full flex-shrink-0 overflow-y-auto border-b border-border/50 bg-surface/30 md:w-80 md:border-b-0 md:border-r">
-          <div className="sticky top-0 z-10 border-b border-border/50 bg-surface/80 px-5 py-4 backdrop-blur-md">
-            <p className="font-mono text-xs text-accent">// ARCHIVE</p>
-            <h1 className="text-xl font-bold text-text">Engineering Case Studies</h1>
-          </div>
-          
-          <div className="flex flex-col p-3">
-            {PROJECTS.map((project) => {
-              const isActive = activeId === project.id;
+      <div className="mx-auto max-w-5xl px-6 py-12 sm:px-10 sm:py-16">
+        <header className="mb-10 border-b border-[var(--color-border)] pb-6">
+          <p className="text-label mb-2">Projects</p>
+          <h1 className="text-page-title text-[var(--color-text)]">
+            Selected engineering work
+          </h1>
+          <p className="mt-2 max-w-xl text-sm text-[var(--color-muted)]">
+            Deep learning pipelines, microcontroller hardware, and full-stack builds.
+          </p>
+        </header>
+
+        <div className="flex flex-col gap-8 lg:flex-row lg:gap-10">
+          {/* Project selector */}
+          <nav className="flex flex-row gap-2 overflow-x-auto pb-2 lg:w-64 lg:shrink-0 lg:flex-col lg:overflow-x-visible lg:pb-0">
+            {PROJECTS.map((p) => {
+              const isActive = activeId === p.id;
               return (
                 <button
-                  key={project.id}
-                  onClick={() => setActiveId(project.id)}
-                  className={cn(
-                    "flex flex-col items-start rounded-lg border p-4 text-left transition-all",
-                    isActive 
-                      ? "border-accent/50 bg-accent/5" 
-                      : "border-transparent hover:bg-surface"
-                  )}
+                  key={p.id}
+                  onClick={() => setActiveId(p.id)}
+                  className={`
+                    flex shrink-0 items-start gap-3 rounded-lg border px-3.5 py-3 text-left transition-colors duration-150
+                    ${isActive
+                      ? "border-[var(--color-border-hover)] bg-[var(--color-surface-2)] text-[var(--color-text)]"
+                      : "border-transparent bg-transparent text-[var(--color-muted)] hover:bg-[var(--color-surface)] hover:text-[var(--color-text)]"
+                    }
+                  `}
                 >
-                  <div className="flex w-full items-center justify-between">
-                    <span className="font-mono text-[10px] text-faint">{project.index}</span>
-                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
+                  <span
+                    className={`mt-0.5 font-mono text-[11px] tabular ${
+                      isActive ? "text-[var(--color-accent)]" : "text-[var(--color-faint)]"
+                    }`}
+                  >
+                    {p.index}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium leading-snug line-clamp-2">
+                      {p.title}
+                    </p>
+                    <p className="mt-1 text-[11px] text-[var(--color-faint)] line-clamp-1">
+                      {p.technologies.slice(0, 3).join(" · ")}
+                    </p>
                   </div>
-                  <h3 className={cn("mt-1 font-mono text-sm", isActive ? "text-text" : "text-muted")}>
-                    {project.title}
-                  </h3>
                 </button>
               );
             })}
-          </div>
-        </div>
+          </nav>
 
-        {/* Right Details Pane */}
-        <div className="custom-scrollbar flex-1 overflow-y-auto p-5 md:p-8">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeProject.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="mx-auto max-w-3xl"
-            >
-              <div className="mb-8 border-b border-border/50 pb-8">
-                <div className="flex items-center gap-3">
-                  <Database size={16} className="text-accent" />
-                  <span className="font-mono text-xs text-faint uppercase tracking-wider">Project File {activeProject.index}</span>
-                </div>
-                <h2 className="mt-4 text-3xl font-bold text-text md:text-4xl">{activeProject.title}</h2>
-                <p className="mt-3 text-lg text-muted">{activeProject.subtitle}</p>
-                
-                <p className="mt-6 text-[15px] leading-relaxed text-muted/90">
-                  {activeProject.description}
-                </p>
+          {/* Project detail */}
+          <div className="min-w-0 flex-1">
+            <AnimatePresence mode="wait">
+              {activeProject && (
+                <motion.div
+                  key={activeProject.id}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18, ease: "easeOut" }}
+                >
+                  <div className="card mb-6 p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="text-label">Case study {activeProject.index}</span>
+                      {activeProject.githubUrl && (
+                        <a
+                          href={activeProject.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-accent)] px-3 py-1.5 text-xs font-medium text-[var(--color-bg)] transition-opacity hover:opacity-90"
+                        >
+                          View source <ExternalLink size={12} />
+                        </a>
+                      )}
+                    </div>
 
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {activeProject.technologies.map((tech) => (
-                    <Badge key={tech}>{tech}</Badge>
-                  ))}
-                </div>
-
-                {activeProject.githubUrl && (
-                  <a
-                    href={activeProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 rounded-md bg-accent/10 px-4 py-2 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-bg"
-                  >
-                    View Source <ExternalLink size={14} />
-                  </a>
-                )}
-              </div>
-
-              {/* Sections */}
-              <div className="space-y-10">
-                {activeProject.sections.map((section, idx) => (
-                  <div key={section.title} className="relative pl-4 border-l border-border/50">
-                    <span className="absolute -left-1.5 top-1.5 flex h-3 w-3 items-center justify-center rounded-full bg-bg">
-                      <span className="h-1 w-1 rounded-full bg-accent/50" />
-                    </span>
-                    <h3 className="font-mono text-sm uppercase tracking-wide text-text">
-                      <span className="mr-2 text-faint">0{idx + 1}.</span>
-                      {section.title}
-                    </h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-muted">
-                      {section.content}
+                    <h2 className="mt-4 text-xl font-semibold text-[var(--color-text)] sm:text-2xl">
+                      {activeProject.title}
+                    </h2>
+                    <p className="mt-1 text-sm text-[var(--color-accent)]">
+                      {activeProject.subtitle}
                     </p>
+                    <p className="mt-4 text-sm leading-relaxed text-[var(--color-muted)]">
+                      {activeProject.description}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[var(--color-border)] pt-4">
+                      {activeProject.technologies.map((tech: string) => (
+                        <Badge key={tech}>{tech}</Badge>
+                      ))}
+                    </div>
                   </div>
-                ))}
-              </div>
-            </motion.div>
-          </AnimatePresence>
+
+                  {/* Architecture & Breakdown */}
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {activeProject.sections?.map(
+                      (section: { title: string; content: string }, idx: number) => (
+                        <div key={section.title} className="card p-5">
+                          <p className="text-label mb-2 text-[10px]">
+                            {String(idx + 1).padStart(2, "0")} · {section.title}
+                          </p>
+                          <p className="text-xs leading-relaxed text-[var(--color-muted)]">
+                            {section.content}
+                          </p>
+                        </div>
+                      )
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </PageTransition>

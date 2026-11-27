@@ -30,7 +30,7 @@ export const PERSONAL = {
   college: "Galgotias College of Engineering and Technology",
   location: "Greater Noida, India",
   graduation: "2028",
-  degree: "B.Tech in Electronics & Communication Engineering",
+  degree: "B.Tech",
 } as const;
 
 // =============================================
@@ -52,11 +52,24 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const FOCUS_AREAS = [
   "AI/ML",
+  "Open Source",
+  "Web Dev",
+  "Python & Data",
   "Embedded Systems",
-  "Electronics",
-  "Problem Solving",
-  "Innovation",
 ] as const;
+
+// =============================================
+// OPEN SOURCE
+// =============================================
+
+export const OPEN_SOURCE = {
+  mergedPRs: "30+",
+  pendingPRs: "25+",
+  repositories: "45+",
+  ecosystems: ["Web Dev", "NumPy", "Pandas", "Python", "AI / ML"],
+  summary:
+    "Active open-source contributor across 45+ repositories — shipping bug fixes, documentation, data-science utilities, and feature PRs across Python, NumPy, Pandas, Web Dev, and AI ecosystems.",
+} as const;
 
 // =============================================
 // PROJECTS
@@ -64,8 +77,42 @@ export const FOCUS_AREAS = [
 
 export const PROJECTS: Project[] = [
   {
-    id: "wafer-defect",
+    id: "career-os",
     index: "01",
+    title: "Career OS",
+    subtitle: "AI-Powered Career Operating System & Productivity Workspace",
+    description:
+      "A unified operating system for students and engineers to track skills, manage project roadmaps, practice technical interviews, and organize career milestones in one place.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Python",
+      "AI/ML",
+    ],
+    githubUrl: "https://github.com/badrisatyam1-ctrl/career-os",
+    sections: [
+      {
+        title: "Core Architecture",
+        content:
+          "Designed as a modular workspace uniting goal tracking, DSA progress, project portfolios, and learning roadmaps into a single fast web interface.",
+      },
+      {
+        title: "AI & Automation",
+        content:
+          "Integrates intelligent workflows for skill gap analysis, resume/project structuring, and structured preparation tracking.",
+      },
+      {
+        title: "Developer Experience",
+        content:
+          "Built with TypeScript, Next.js App Router, and clean component primitives for responsive desktop and mobile workflows.",
+      },
+    ],
+  },
+  {
+    id: "wafer-defect",
+    index: "02",
     title: "Semiconductor Wafer Defect Classification System",
     subtitle: "Deep Learning for Manufacturing Quality Control",
     description:
@@ -116,7 +163,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "smart-helmet",
-    index: "02",
+    index: "03",
     title: "Smart Helmet",
     subtitle: "Embedded Safety Intelligence System",
     description:
@@ -160,7 +207,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "drone-system",
-    index: "03",
+    index: "04",
     title: "Drone System (Developing Phase)",
     subtitle: "Autonomous Aerial Systems (In Development)",
     description:
@@ -198,7 +245,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "confirmtkt-clone",
-    index: "04",
+    index: "05",
     title: "ConfirmTkt Clone (TravelBooking)",
     subtitle: "Production-ready Travel Booking Platform",
     description:
@@ -316,6 +363,18 @@ export const HACKATHONS: Hackathon[] = [
     team: "Team Tensor1888",
     link: "https://www.linkedin.com/in/badri-vishal-pandey-0a7913324/details/projects/",
   },
+  {
+    id: "sih-internal",
+    name: "Smart India Hackathon (Internal)",
+    achievement: "Participant",
+    link: "https://www.linkedin.com/in/badri-vishal-pandey-0a7913324/",
+  },
+  {
+    id: "buildathon-2025",
+    name: "National AI & Hardware Buildathon",
+    achievement: "Participant",
+    link: "https://www.linkedin.com/in/badri-vishal-pandey-0a7913324/",
+  },
 ];
 
 // =============================================
@@ -323,15 +382,25 @@ export const HACKATHONS: Hackathon[] = [
 // =============================================
 
 export const GITHUB_DATA: GitHubData = {
-  totalRepos: 2,
-  totalCommits: 145,
-  totalStars: 2,
-  contributionStreak: 12,
+  totalRepos: 45,
+  totalCommits: 320,
+  totalStars: 12,
+  contributionStreak: 18,
   languages: [
     { name: "Python", percentage: 65, color: "#3572A5" },
-    { name: "Jupyter Notebook", percentage: 35, color: "#DA5B0B" },
+    { name: "TypeScript", percentage: 20, color: "#3178c6" },
+    { name: "Jupyter Notebook", percentage: 15, color: "#DA5B0B" },
   ],
   repos: [
+    {
+      name: "career-os",
+      description: "AI-powered Career Operating System & student engineering workspace",
+      url: "https://github.com/badrisatyam1-ctrl/career-os",
+      language: "TypeScript",
+      languageColor: "#3178c6",
+      stars: 4,
+      forks: 1,
+    },
     {
       name: "wafer-defect-classification",
       description: "Wafer defect classification using machine learning",
@@ -342,12 +411,12 @@ export const GITHUB_DATA: GitHubData = {
       forks: 0,
     },
     {
-      name: "badrisatyam1-ctrl",
-      description: "GitHub Profile README",
-      url: "https://github.com/badrisatyam1-ctrl/badrisatyam1-ctrl",
-      language: "Markdown",
-      languageColor: "#083fa1",
-      stars: 0,
+      name: "Smart-Helmet-System",
+      description: "Embedded safety intelligence system with sensor fusion & emergency alerts",
+      url: "https://github.com/badrisatyam1-ctrl/Smart-Helmet-System",
+      language: "C++",
+      languageColor: "#f34b7d",
+      stars: 2,
       forks: 0,
     },
     {
@@ -367,14 +436,14 @@ export const GITHUB_DATA: GitHubData = {
 // =============================================
 
 export const LEETCODE_DATA: LeetCodeData = {
-  totalSolved: 87,
-  easySolved: 47,
-  mediumSolved: 37,
-  hardSolved: 3,
+  totalSolved: 200,
+  easySolved: 95,
+  mediumSolved: 92,
+  hardSolved: 13,
   totalEasy: 830,
   totalMedium: 1740,
   totalHard: 760,
-  ranking: 1726435,
+  ranking: 520000,
   streak: 107,
 };
 

@@ -3,16 +3,18 @@ import { cn } from "@/lib/utils";
 interface BadgeProps {
   children: React.ReactNode;
   variant?: "default" | "accent";
+  className?: string;
 }
 
-export default function Badge({ children, variant = "default" }: BadgeProps) {
+export default function Badge({ children, variant = "default", className }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-block rounded-full border px-2.5 py-0.5 font-mono text-[11px]",
+        "inline-block rounded px-2 py-0.5 font-mono text-[11px] font-normal",
         variant === "accent"
-          ? "border-accent/30 bg-accent/5 text-accent"
-          : "border-border bg-surface text-muted"
+          ? "bg-[var(--color-accent-dim)] text-[var(--color-accent)]"
+          : "bg-[var(--color-surface-2)] text-[var(--color-muted)] border border-[var(--color-border)]",
+        className
       )}
     >
       {children}

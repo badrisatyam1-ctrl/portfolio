@@ -2,46 +2,47 @@
 
 import { motion } from "framer-motion";
 import Badge from "@/components/ui/Badge";
-import { BookOpen, Calendar, Clock } from "lucide-react";
 import Link from "next/link";
 import type { NoteMetadata } from "@/lib/markdown";
 
 export default function NotesList({ notes }: { notes: NoteMetadata[] }) {
+  if (notes.length === 0) {
+    return (
+      <p className="text-sm text-[var(--color-muted)]">No notes yet.</p>
+    );
+  }
+
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
       {notes.map((note, idx) => (
         <motion.div
           key={note.id}
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: idx * 0.1 }}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: idx * 0.06, duration: 0.2, ease: "easeOut" }}
         >
           <Link
             href={`/notes/${note.id}`}
-            className="group flex flex-col justify-between rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/50 sm:flex-row sm:items-center"
+            className="card-interactive group flex flex-col gap-3 p-5"
           >
-            <div className="flex-1">
-              <div className="mb-2 flex items-center gap-4 text-faint">
-                <span className="flex items-center gap-1 font-mono text-[10px] uppercase">
-                  <Calendar size={12} /> {new Date(note.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
-                </span>
-              </div>
-              <h2 className="text-lg font-semibold text-text group-hover:text-accent transition-colors">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm font-medium text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors duration-150 leading-snug">
                 {note.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-2">
-                {note.excerpt}
               </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {note.tags.map(tag => (
-                  <Badge key={tag} variant="default">{tag}</Badge>
-                ))}
-              </div>
+              <span className="text-label shrink-0 tabular text-[10px]">
+                {new Date(note.date).toLocaleDateString("en-US", {
+                  month: "short",
+                  year: "numeric",
+                })}
+              </span>
             </div>
-            <div className="mt-4 flex sm:mt-0 sm:ml-6 sm:flex-col sm:items-end">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-border/50 bg-bg text-faint transition-colors group-hover:border-accent group-hover:bg-accent/10 group-hover:text-accent">
-                <BookOpen size={16} />
-              </div>
+            <p className="text-[13px] text-[var(--color-muted)] line-clamp-2 leading-relaxed">
+              {note.excerpt}
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {note.tags.map(tag => (
+                <Badge key={tag}>{tag}</Badge>
+              ))}
             </div>
           </Link>
         </motion.div>
